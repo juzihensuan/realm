@@ -1,0 +1,23 @@
+{
+  "name": "profile-settings-app",
+  "version": "1.0.0",
+  "description": "Full-stack profile settings application",
+  "scripts": {
+    "install:backend": "cd backend && npm install",
+    "install:frontend": "cd frontend && npm install",
+    "install:all": "npm run install:backend && npm run install:frontend",
+    "dev:backend": "cd backend && npm run dev",
+    "dev:frontend": "cd frontend && npm run dev",
+    "build:backend": "cd backend && npm run build",
+    "build:frontend": "cd frontend && npm run build"
+  },
+  "keywords": [
+    "profile",
+    "settings",
+    "react",
+    "express",
+    "typescript"
+  ],
+  "author": "",
+  "license": "MIT"
+}
