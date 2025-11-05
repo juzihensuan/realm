@@ -1,0 +1,59 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id             String           @id @default(uuid())
+  email          String           @unique
+  password       String
+  firstName      String
+  lastName       String
+  role           UserRole         @default(USER)
+  createdAt      DateTime         @default(now())
+  updatedAt      DateTime         @updatedAt
+  forwardingRules ForwardingRule[]
+
+  @@map("users")
+}
+
+model ForwardingRule {
+  id          String   @id @default(uuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name        String
+  description String?
+  sourceHost  String
+  sourcePort  Int
+  destHost    String
+  destPort    Int
+  protocol    Protocol @default(TCP)
+  enabled     Boolean  @default(false)
+  status      RuleStatus @default(STOPPED)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("forwarding_rules")
+  @@index([userId])
+}
+
+enum UserRole {
+  ADMIN
+  USER
+}
+
+enum Protocol {
+  TCP
+  UDP
+  BOTH
+}
+
+enum RuleStatus {
+  RUNNING
+  STOPPED
+  ERROR
+}
