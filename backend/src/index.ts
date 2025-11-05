@@ -5,6 +5,7 @@ import { PrismaClient } from '@prisma/client';
 import { MongoClient } from 'mongodb';
 import authRoutes from './routes/auth';
 import userRoutes from './routes/users';
+import forwardingRulesRoutes from './routes/forwardingRules';
 
 dotenv.config();
 
@@ -26,6 +27,7 @@ app.get('/health', async (req, res) => {
 
 app.use('/api/auth', authRoutes);
 app.use('/api/users', userRoutes);
+app.use('/api/forwarding-rules', forwardingRulesRoutes);
 
 const mongoClient = new MongoClient(process.env.MONGODB_URI || 'mongodb://mongo:27017/realmdb');
 
